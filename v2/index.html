@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo da Alma — Solução V2</title>
+<meta name="description" content="Solução simplificada do Jogo da Alma em três abas: Chakras, Frases e Ações.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F6F3;--card:#fff;--text:#1A1A1A;--text2:#3D3D3D;--muted:#7A7A7A;
+  --border:#E8E6E1;--accent:#C9A84C;--green:#10B981;--red:#DC2626;--amber:#D97706;
+  --dark:#1F2937;--soft:#FAF9F6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.hero{padding:70px 20px 44px;text-align:center;background:radial-gradient(circle at 15% 10%,rgba(16,185,129,.10),transparent 35%),radial-gradient(circle at 85% 20%,rgba(201,168,76,.12),transparent 38%)}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:8px}
+h1,h2,h3{font-family:'Fraunces',serif}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin-bottom:12px}
+.hero p{max-width:650px;margin:auto;color:var(--muted);font-size:15px}
+.tool{max-width:860px;margin:0 auto;padding:30px 20px 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.topbar h2{font-size:27px}
+.settings-toggle,.smallbtn{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:9px 13px;font:600 13px 'DM Sans';cursor:pointer;color:var(--text2)}
+.settings{display:none;border:1px solid var(--border);background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px}.settings.open{display:block}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12px;font-weight:600;color:var(--muted)}
+input,textarea{width:100%;font:inherit;border:1px solid var(--border);border-radius:12px;background:#fff;padding:12px;outline:none}
+textarea{min-height:330px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,168,76,.08)}
+.input-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.field-title{font-weight:700;margin-bottom:4px}.hint{font-size:13px;color:var(--muted);margin-bottom:10px}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.primary{border:none;background:var(--dark);color:#fff;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer}
+.note{font-size:12px;color:var(--muted)}
+.status,.error{display:none;margin-top:14px;padding:13px 15px;border-radius:12px}.status{background:#F5F5F4;border:1px solid var(--border);color:var(--text2)}.error{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
+.result{display:none;max-width:1180px;margin:24px auto 0;padding:0 20px 60px}
+.result-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.result-title{font-family:'Fraunces',serif;font-size:20px;margin-right:auto}
+.frame{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+iframe{width:100%;min-height:920px;height:95vh;border:none;display:block}
+@media(max-width:650px){.settings-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="eyebrow">Jogo da Alma · Solução V2</div>
+  <h1>Menos variáveis.<br>Mais clareza para agir.</h1>
+  <p>Cole o diagnóstico atual. A Solução transforma o mapa em três blocos simples: <strong>Chakras</strong>, <strong>Frases</strong> e <strong>Ações</strong>.</p>
+</section>
+
+<section class="tool">
+  <div class="topbar">
+    <h2>Sua solução</h2>
+    <button class="settings-toggle" id="settingsToggle">Configurações</button>
+  </div>
+
+  <div class="settings" id="settingsPanel">
+    <div class="settings-grid">
+      <div><label>Chave OpenRouter</label><input type="password" id="apiKeyInput" placeholder="sk-or-v1-..."></div>
+      <div><label>Modelo</label><input id="modelInput" placeholder="openai/gpt-5.5"></div>
+    </div>
+    <div style="margin-top:12px"><button class="primary" id="saveSettingsBtn">Salvar</button></div>
+  </div>
+
+  <div class="input-card">
+    <div class="field-title">Cole o diagnóstico atual</div>
+    <div class="hint">Cole o output completo do Diagnóstico. A V2 não refaz o diagnóstico; ela usa os chakras e capacidades já encontrados.</div>
+    <textarea id="userInput" placeholder="Cole aqui o diagnóstico completo..."></textarea>
+    <div class="footer-row">
+      <div><div class="note">Ctrl+Enter para gerar.</div><div class="note" id="charCount"></div></div>
+      <button class="primary" id="generateBtn">Gerar Solução V2</button>
+    </div>
+    <div class="status" id="statusBox"><span id="loadingText">Lendo o diagnóstico...</span><span id="loadingCount"></span></div>
+    <div class="error" id="errorMsg"></div>
+  </div>
+</section>
+
+<section class="result" id="resultSection">
+  <div class="result-bar">
+    <span class="result-title">Solução V2 pronta</span>
+    <button class="smallbtn" id="downloadHtmlBtn">Baixar HTML</button>
+    <button class="smallbtn" id="openTabBtn">Abrir em nova aba</button>
+    <button class="smallbtn" id="newAnalysisBtn">Nova solução</button>
+  </div>
+  <div class="frame"><iframe id="resultFrame"></iframe></div>
+</section>
+
+<script src="app-solucao-v2.js"></script>
+</body>
+</html>
