@@ -8,7 +8,7 @@ const CHAKRAS={
  coronario:{nome:'Coronário',glyph:'👑',color:'#C77DBA',soft:'#FAF5FF'}
 };
 
-const SYSTEM_PROMPT=`Você é o Veda — módulo SOLUÇÃO V2 do produto Transformação do Jogo da Alma.
+const SYSTEM_PROMPT=`Você é o Veda — módulo SOLUÇÃO V2.1 do produto Transformação do Jogo da Alma.
 
 INPUT: o usuário cola o diagnóstico completo atual.
 NÃO refaça o diagnóstico.
@@ -39,6 +39,27 @@ IMPORTANTE:
 - Não presuma que a pessoa atualmente está em todos os três estados. Eles são exemplos de referência.
 - O proporcional NÃO é neutralidade passiva; é a melhor resposta possível dentro do contexto.
 
+# CAMADA ESPECÍFICA — APLICAÇÃO NESTA SITUAÇÃO
+Depois de Falta / Excesso / Proporcional, você DEVE descer para o específico real do caso.
+
+Para cada chakra prioritário, crie:
+- contexto_especifico: qual é a cena exata em que aquela capacidade precisa aparecer.
+- acao_chave: o comportamento concreto que a pessoa deve executar.
+- frase_exata: o que ela pode literalmente dizer, quando a situação envolver comunicação. Se não envolver fala, descreva a execução literal da ação.
+- limite_ou_pedido: o pedido, limite, decisão ou comportamento observável que torna a ação concreta.
+- se_houver_reacao: como continuar proporcionalmente se houver resistência, desconforto, silêncio, defesa ou outra reação plausível.
+
+A camada específica NÃO deve repetir a teoria.
+Ela deve responder:
+"Na situação descrita, o que exatamente faço agora?"
+e, quando houver comunicação:
+"O que exatamente eu posso falar?"
+
+Exemplo de nível de especificidade:
+Não escreva apenas "colocar limite com respeito".
+Escreva algo como:
+"Mãe, eu respeito que você pense diferente sobre veganismo, mas não quero que esse tipo de comentário seja feito para a Emma. Se quiser conversar sobre isso, fale comigo."
+
 # BLOCO 2 — FRASES
 Crie frases prontas para a pessoa usar ou adaptar.
 Organize em:
@@ -52,7 +73,8 @@ As frases devem traduzir a capacidade proporcional do chakra.
 # BLOCO 3 — AÇÕES
 Plano simples, não um relatório.
 Use:
-- acao_principal
+- acao_principal: deve ser a ação concreta mais importante da situação, não uma categoria abstrata.
+- script_acao_principal: texto exato do que fazer/falar na ação principal.
 - agora: 1 a 3 ações imediatas
 - nesta_semana: 2 a 4 ações
 - treino_continuo: 2 a 4 hábitos/repetições
@@ -81,7 +103,14 @@ A V2 é deliberadamente simples.
      "capacidade":"",
      "falta":"",
      "excesso":"",
-     "proporcional":""
+     "proporcional":"",
+     "especifico":{
+       "contexto_especifico":"",
+       "acao_chave":"",
+       "frase_exata":"",
+       "limite_ou_pedido":"",
+       "se_houver_reacao":""
+     }
    }
  ],
  "frases":{
@@ -95,6 +124,7 @@ A V2 é deliberadamente simples.
  },
  "acoes":{
    "acao_principal":"",
+   "script_acao_principal":"",
    "agora":[""],
    "nesta_semana":[""],
    "treino_continuo":[""],
@@ -122,7 +152,19 @@ const STYLE=`
 .main-action{background:var(--dark);color:#fff;border-radius:18px;padding:24px;margin-bottom:24px}.main-action .label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:800}.main-action h2{font-family:Georgia,serif;font-size:23px;margin-top:6px}
 .section{margin-bottom:28px}.section-title{font-family:Georgia,serif;font-size:20px;margin-bottom:12px}.list{display:grid;gap:9px}.item{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px}.num{width:24px;height:24px;border-radius:50%;background:#EEEAE1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}.item p{font-size:13px;color:var(--text2)}
 .final{margin-top:30px;padding:22px;text-align:center;background:#FFF8E7;border:1px solid #EAD9AA;border-radius:18px;font-family:Georgia,serif;font-size:20px}
-@media(max-width:620px){.triad{grid-template-columns:1fr}.state{border-right:0;border-bottom:1px solid var(--border)}.state:last-child{border-bottom:0}.reaction{grid-template-columns:1fr}.tabbtn{padding:13px 12px;font-size:12px}}
+
+.specific{margin:16px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+.specific-head{padding:10px 14px;background:#F7F5EE;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--c)}
+.specific-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.specific-cell{padding:14px 16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.specific-cell:nth-child(2n){border-right:0}
+.specific-cell.full{grid-column:1/-1;border-right:0}
+.specific-cell b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+.specific-cell p{font-size:13px;color:var(--text2);line-height:1.55}
+.specific-script{font-family:Georgia,serif;font-size:18px!important;color:var(--text)!important;line-height:1.5!important;font-style:italic}
+.action-script{margin-top:14px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.08);border-left:3px solid #D8C070;font-family:Georgia,serif;font-size:18px;line-height:1.5;color:#F5F5F0}
+
+@media(max-width:620px){.specific-grid{grid-template-columns:1fr}.specific-cell{border-right:0}.triad{grid-template-columns:1fr}.state{border-right:0;border-bottom:1px solid var(--border)}.state:last-child{border-bottom:0}.reaction{grid-template-columns:1fr}.tabbtn{padding:13px 12px;font-size:12px}}
 `;
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -130,13 +172,23 @@ const key=s=>{let x=String(s||'').toLowerCase().normalize('NFD').replace(/[\u030
 const list=(arr)=> (arr||[]).map((x,i)=>`<div class="item"><div class="num">${i+1}</div><p>${esc(x)}</p></div>`).join('');
 
 function chakraCard(x){
- let c=CHAKRAS[key(x.chakra)];
+ let c=CHAKRAS[key(x.chakra)], s=x.especifico||{};
  return `<div class="chakra-card" style="--c:${c.color};--soft:${c.soft}">
    <div class="chakra-head"><div class="seal">${c.glyph}</div><div><div class="ck-name">${esc(c.nome)}</div><div class="cap">${esc(x.capacidade)}</div></div></div>
    <div class="triad">
      <div class="state falta"><b>Falta</b><p>${esc(x.falta)}</p></div>
      <div class="state excesso"><b>Excesso</b><p>${esc(x.excesso)}</p></div>
      <div class="state prop"><b>Proporcional</b><p>${esc(x.proporcional)}</p></div>
+   </div>
+   <div class="specific">
+      <div class="specific-head">🎯 Aplicação específica nesta situação</div>
+      <div class="specific-grid">
+        <div class="specific-cell"><b>Contexto exato</b><p>${esc(s.contexto_especifico)}</p></div>
+        <div class="specific-cell"><b>Ação-chave</b><p>${esc(s.acao_chave)}</p></div>
+        <div class="specific-cell full"><b>O que dizer / fazer exatamente</b><p class="specific-script">“${esc(s.frase_exata)}”</p></div>
+        <div class="specific-cell"><b>Limite / pedido</b><p>${esc(s.limite_ou_pedido)}</p></div>
+        <div class="specific-cell"><b>Se houver reação</b><p>${esc(s.se_houver_reacao)}</p></div>
+      </div>
    </div>
  </div>`;
 }
@@ -153,7 +205,7 @@ function reactions(d){
  return (d.frases?.frases_para_reacao||[]).map(x=>`<div class="frase-card reaction"><div class="when">${esc(x.situacao)}</div><div class="say">“${esc(x.frase)}”</div></div>`).join('');
 }
 function build(d){
- return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jogo da Alma — Solução V2</title><style>${STYLE}</style></head><body>
+ return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jogo da Alma — Solução V2.1</title><style>${STYLE}</style></head><body>
  <nav class="tabbar">
    <button class="tabbtn active" onclick="switchTab('chakras')" id="btn-chakras">🌈 Chakras</button>
    <button class="tabbtn" onclick="switchTab('frases')" id="btn-frases">💬 Frases</button>
@@ -161,7 +213,7 @@ function build(d){
  </nav>
 
  <div class="view active" id="view-chakras"><div class="page">
-   <div class="header"><div class="eyebrow">Solução V2</div><h1>Chakras e Capacidades</h1><p>Falta, excesso e proporcional como referência prática.</p></div>
+   <div class="header"><div class="eyebrow">Solução V2.1</div><h1>Chakras e Capacidades</h1><p>Falta, excesso e proporcional como referência prática.</p></div>
    <div class="summary"><p>${esc(d.resumo)}</p></div>
    ${(d.chakras||[]).map(chakraCard).join('')}
    <div class="final">${esc(d.frase_final)}</div>
@@ -176,7 +228,7 @@ function build(d){
 
  <div class="view" id="view-acoes"><div class="page">
    <div class="header"><div class="eyebrow">Plano</div><h1>O que fazer</h1><p>Uma sequência simples para sair da compreensão e entrar em movimento.</p></div>
-   <div class="main-action"><div class="label">Ação principal</div><h2>${esc(d.acoes?.acao_principal)}</h2></div>
+   <div class="main-action"><div class="label">Ação principal</div><h2>${esc(d.acoes?.acao_principal)}</h2><div class="action-script">“${esc(d.acoes?.script_acao_principal)}”</div></div>
 
    <div class="section"><div class="section-title">Agora</div><div class="list">${list(d.acoes?.agora)}</div></div>
    <div class="section"><div class="section-title">Nesta semana</div><div class="list">${list(d.acoes?.nesta_semana)}</div></div>
@@ -232,7 +284,7 @@ class App{
    finally{this.loadStop();this.statusBox.style.display='none';this.generateBtn.disabled=false;this.busy=false}
  }
  async call(content){
-   const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${this.apiKey}`,'HTTP-Referer':location.href,'X-Title':'Jogo da Alma Solução V2'},body:JSON.stringify({model:this.model,messages:[{role:'system',content:SYSTEM_PROMPT},{role:'user',content}],stream:true,max_tokens:8000,temperature:.55})});
+   const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${this.apiKey}`,'HTTP-Referer':location.href,'X-Title':'Jogo da Alma Solução V2.1'},body:JSON.stringify({model:this.model,messages:[{role:'system',content:SYSTEM_PROMPT},{role:'user',content}],stream:true,max_tokens:8000,temperature:.55})});
    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error?.message||`Erro ${r.status}`)}
    const rd=r.body.getReader(),dec=new TextDecoder();let buf='',full='';
    while(true){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop()||'';for(const line of lines){const t=line.trim();if(!t.startsWith('data: '))continue;const p=t.slice(6);if(p==='[DONE]')continue;try{const j=JSON.parse(p);const d=j.choices?.[0]?.delta?.content||'';full+=d;this.loadingCount.textContent=` · ${full.length.toLocaleString('pt-BR')} caracteres`}catch{}}}
@@ -240,7 +292,7 @@ class App{
  }
  parse(raw){let t=raw.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/i,'');let a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<0)throw new Error('Resposta sem JSON válido.');const d=JSON.parse(t.slice(a,b+1));if(!Array.isArray(d.chakras)||!d.chakras.length)throw new Error('A saída veio sem chakras.');return d}
  error(s){this.errorMsg.textContent=s;this.errorMsg.style.display='block'}
- download(){if(!this.report)return;const b=new Blob([this.report],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='jogo-da-alma-solucao-v2.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ download(){if(!this.report)return;const b=new Blob([this.report],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='jogo-da-alma-solucao-v2-1.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
  open(){if(!this.report)return;window.open(URL.createObjectURL(new Blob([this.report],{type:'text/html'})),'_blank')}
  reset(){this.userInput.value='';this.charCount.textContent='';this.resultSection.style.display='none';this.report='';this.userInput.focus()}
 }
