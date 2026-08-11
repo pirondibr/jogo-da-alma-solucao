@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo da Alma — Solução</title>
+<meta name="description" content="Cole o diagnóstico do Jogo da Alma e transforme o mapa em solução prática por chakra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f9fafb;--border:#e5e7eb;--text:#1f2937;--text2:#4b5563;--text3:#9ca3af;--accent:#124322;--accent2:#0c301b;--gold:#d3a53d;--green:#4caf82}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;line-height:1.7}
+.hero{min-height:76vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem;background:radial-gradient(circle at 15% 10%,rgba(76,175,130,.12),transparent 40%),radial-gradient(circle at 85% 80%,rgba(211,165,61,.14),transparent 42%)}
+.hero-content{max-width:760px}.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);font-weight:600;margin-bottom:1.2rem}
+h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(2.7rem,6vw,4.3rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem}.green{color:var(--green)}.gold{color:var(--gold)}
+.hero p{max-width:620px;margin:0 auto 2rem;color:var(--text2);font-size:1.08rem}
+.btn{border:0;border-radius:999px;padding:.9rem 1.7rem;background:var(--accent);color:white;font:600 .95rem 'DM Sans';cursor:pointer;transition:transform .2s,background .2s,opacity .2s}.btn:hover:not(:disabled){background:var(--accent2);transform:translateY(-1px)}.btn:disabled,.settings-toggle:disabled{opacity:.45;cursor:not-allowed}
+.how{padding:4rem 2rem;background:var(--bg2);border-block:1px solid var(--border)}.container{max-width:1000px;margin:auto}
+.label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);font-weight:700}.heading{font-family:'Fraunces',serif;font-size:2.2rem;margin:.4rem 0 2rem}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem}.pill{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.2rem}.pill b{display:block;margin-bottom:.25rem}.pill span{font-size:.82rem;color:var(--text2)}
+.tool{padding:4rem 2rem 6rem}.toolbox{max-width:820px;margin:auto}.tool-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem}.tool-head h2{font:500 1.8rem 'Fraunces'}
+.settings-toggle{border:1px solid var(--border);background:#fff;border-radius:10px;padding:.55rem 1rem;color:var(--text2);cursor:pointer}
+.settings{display:none;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.4rem;margin-bottom:1.4rem}.settings.open{display:block}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.settings label{font-size:.8rem;color:var(--text2)}.settings-note{font-size:.8rem;color:var(--text3);margin-top:.8rem}.settings-note a{color:var(--accent)}input,textarea{width:100%;border:1px solid var(--border);background:var(--bg2);border-radius:12px;padding:.85rem 1rem;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,67,34,.08)}textarea{min-height:360px;resize:vertical}textarea:disabled{opacity:.65;cursor:wait}
+.input-card{border:1px solid var(--border);border-radius:20px;padding:1.8rem;box-shadow:0 1px 3px rgba(0,0,0,.04)}.field-label{font-weight:700;margin-bottom:.25rem}.hint{font-size:.86rem;color:var(--text3);margin-bottom:.8rem}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.3rem;flex-wrap:wrap}.note{font-size:.8rem;color:var(--text3)}
+.status,.error{display:none;margin-top:1.2rem;padding:1rem 1.2rem;border-radius:12px}.status{align-items:center;gap:.8rem;background:var(--bg2);border:1px solid var(--border);color:var(--text2)}.spinner{width:20px;height:20px;border:2px solid #d1d5db;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex:0 0 auto}@keyframes spin{to{transform:rotate(360deg)}}.loading-copy{flex:1}.error{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.result{display:none;max-width:1280px;margin:2rem auto 0}.result-bar{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}.result-title{font:500 1.25rem 'Fraunces';margin-right:auto}.smallbtn{border:1px solid var(--border);background:#fff;border-radius:10px;padding:.6rem 1rem;cursor:pointer}.frame{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#f6f1e6;box-shadow:0 4px 24px rgba(0,0,0,.06)}iframe{width:100%;height:96vh;min-height:900px;border:0;display:block}
+.toast{position:fixed;right:1.5rem;bottom:1.5rem;z-index:20;padding:.85rem 1.15rem;border-radius:12px;background:#124322;color:white;box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){.flow{grid-template-columns:1fr 1fr}.settings-grid{grid-template-columns:1fr}}@media(max-width:520px){.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Jogo da Alma · Solução</div>
+  <h1>O diagnóstico mostra o <span class="green">mapa</span>.<br>A solução ensina a <span class="gold">jogar</span>.</h1>
+  <p>Cole o diagnóstico completo. A IA usa os chakras, capacidades, crenças, quest e missão já identificados para aprofundar o que fazer — sem refazer o diagnóstico.</p>
+  <button class="btn" id="ctaBtn" type="button">Criar minha solução</button>
+ </div>
+</section>
+
+<section class="how"><div class="container">
+ <div class="label">Como funciona</div><div class="heading">Do mapa para a prática</div>
+ <div class="flow">
+  <div class="pill"><b>1 · Diagnóstico</b><span>Recebe o mapa atual como fonte.</span></div>
+  <div class="pill"><b>2 · Gargalo</b><span>Localiza o ponto que trava cada chakra.</span></div>
+  <div class="pill"><b>3 · KCM</b><span>Conhecimento, Capacidade e Motivo.</span></div>
+  <div class="pill"><b>4 · Ação</b><span>Estratégia, próxima jogada e treino.</span></div>
+  <div class="pill"><b>5 · Feedback</b><span>Critérios para ajustar a próxima ação.</span></div>
+ </div>
+</div></section>
+
+<section class="tool" id="ferramenta">
+ <div class="toolbox">
+  <div class="tool-head"><h2>Sua solução</h2><button class="settings-toggle" id="settingsToggle" type="button" aria-controls="settingsPanel">Configurações</button></div>
+  <div class="settings" id="settingsPanel">
+   <div class="settings-grid">
+    <div><label>Chave de API (OpenRouter)</label><input type="password" id="apiKeyInput" placeholder="sk-or-v1-..."></div>
+    <div><label>Modelo</label><input id="modelInput" placeholder="openai/gpt-5.5"></div>
+   </div>
+   <div style="margin-top:1rem"><button class="btn" id="saveSettingsBtn" type="button">Salvar configurações</button></div>
+   <p class="settings-note">A chave fica somente neste navegador. Crie ou gerencie sua chave em <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a>.</p>
+  </div>
+  <div class="input-card">
+   <div class="field-label">Cole o diagnóstico atual</div>
+   <div class="hint">Use a cópia completa do output do Diagnóstico do Jogo da Alma. A Solução tratará esse diagnóstico como a fonte do mapa atual.</div>
+   <textarea id="userInput" placeholder="Cole aqui o diagnóstico completo..."></textarea>
+   <div class="footer-row">
+    <div><div class="note">Ctrl+Enter para gerar · não é necessário recontar a situação.</div><div class="note" id="charCount"></div></div>
+    <button class="btn" id="generateBtn" type="button">Gerar solução</button>
+   </div>
+   <div class="status" id="statusBox" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span class="loading-copy" id="loadingText">Lendo o diagnóstico...</span><span id="loadingCount"></span></div>
+   <div class="error" id="errorMsg" role="alert"></div>
+  </div>
+ </div>
+
+ <div class="result" id="resultSection">
+  <div class="result-bar"><span class="result-title">Sua solução está pronta</span>
+   <button class="smallbtn" id="downloadHtmlBtn" type="button">Baixar HTML</button>
+   <button class="smallbtn" id="openTabBtn" type="button">Abrir em nova aba</button>
+   <button class="smallbtn" id="newAnalysisBtn" type="button">Nova solução</button>
+  </div>
+  <div class="frame"><iframe id="resultFrame" title="Solução do Jogo da Alma"></iframe></div>
+ </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app-solucao.js"></script>
+</body></html>
